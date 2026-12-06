@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Journal — <%= title %></title>
+  <link rel="stylesheet" href="/styles/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="/" class="logo">Book<span>Journal</span></a>
+    <nav class="nav-links">
+      <a href="/">Головна</a>
+      <a href="/books" class="active">Бібліотека</a>
+      <a href="/add-book" class="btn-nav">+ Додати книгу</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="book-detail">
+      <div class="book-detail-cover">
+        <% if (book.coverUrl) { %>
+          <img src="<%= book.coverUrl %>" alt="<%= book.title %>" />
+        <% } else { %>
+          <div class="cover-placeholder"><%= book.title %></div>
+        <% } %>
+      </div>
+
+      <div>
+        <div class="detail-tags">
+          <span class="tag"><%= book.status %></span>
+          <span class="tag"><%= book.genre %></span>
+          <span class="tag book-rating">★ <%= book.rating %>/5</span>
+        </div>
+
+        <h1><%= book.title %></h1>
+        <p class="book-detail-author"><%= book.author %></p>
+
+        <% if (book.quote) { %>
+          <blockquote class="detail-quote">«<%= book.quote %>»</blockquote>
+        <% } %>
+
+        <% if (book.review) { %>
+          <div class="detail-review">
+            <h3>Мої враження</h3>
+            <p><%= book.review %></p>
+          </div>
+        <% } %>
+
+        <div class="detail-actions">
+          <a href="/books" class="btn-outline">← Назад до бібліотеки</a>
+          <form method="POST" action="/books/<%= book._id %>/delete">
+            <button type="submit" class="btn-danger">Видалити книгу</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

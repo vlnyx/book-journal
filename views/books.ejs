@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Journal — <%= title %></title>
+  <link rel="stylesheet" href="/styles/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="/" class="logo">Book<span>Journal</span></a>
+    <nav class="nav-links">
+      <a href="/">Головна</a>
+      <a href="/books" class="active">Бібліотека</a>
+      <a href="/add-book" class="btn-nav">+ Додати книгу</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h2>Моя бібліотека</h2>
+      <div class="filters">
+        <a href="/books" class="filter-btn <%= currentStatus === 'Усі' ? 'active' : '' %>">Усі</a>
+        <a href="/books?status=Прочитано" class="filter-btn <%= currentStatus === 'Прочитано' ? 'active' : '' %>">Прочитано</a>
+        <a href="/books?status=Читаю зараз" class="filter-btn <%= currentStatus === 'Читаю зараз' ? 'active' : '' %>">Читаю зараз</a>
+        <a href="/books?status=У планах" class="filter-btn <%= currentStatus === 'У планах' ? 'active' : '' %>">У планах</a>
+      </div>
+    </div>
+
+    <% if (books && books.length) { %>
+      <div class="books-grid">
+        <% books.forEach((book) => { %>
+          <a href="/books/<%= book._id %>" class="book-card">
+            <div class="book-cover">
+              <% if (book.coverUrl) { %>
+                <img src="<%= book.coverUrl %>" alt="<%= book.title %>" />
+              <% } else { %>
+                <div class="cover-placeholder"><%= book.title %></div>
+              <% } %>
+              <span class="status-badge"><%= book.status %></span>
+            </div>
+            <div class="book-info">
+              <div class="book-meta">
+                <span><%= book.genre %></span>
+                <span class="book-rating">★ <%= book.rating %>/5</span>
+              </div>
+              <h3 class="book-title"><%= book.title %></h3>
+              <p class="book-author"><%= book.author %></p>
+              <% if (book.quote) { %>
+                <p class="book-quote">«<%= book.quote %>»</p>
+              <% } %>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <p>У цій категорії поки немає жодної книги.</p>
+        <a href="/add-book" class="btn-primary">Додати книгу</a>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

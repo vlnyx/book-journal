@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Journal — <%= title %></title>
+  <link rel="stylesheet" href="/styles/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="/" class="logo">Book<span>Journal</span></a>
+    <nav class="nav-links">
+      <a href="/">Головна</a>
+      <a href="/books">Бібліотека</a>
+      <a href="/add-book" class="btn-nav">+ Додати книгу</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="form-card">
+      <h1>Додати книгу</h1>
+      <p class="form-subtitle">Запиши нову історію у свій читацький щоденник</p>
+
+      <form method="POST" action="/add-book">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="title">Назва книги *</label>
+            <input type="text" id="title" name="title" placeholder="Наприклад, Четверте крило" required />
+          </div>
+          <div class="form-group">
+            <label for="author">Автор *</label>
+            <input type="text" id="author" name="author" placeholder="Наприклад, Ребекка Яррос" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="genre">Жанр</label>
+            <input type="text" id="genre" name="genre" placeholder="Фентезі, Роман, Класика..." value="Фентезі" />
+          </div>
+          <div class="form-group">
+            <label for="status">Статус</label>
+            <select id="status" name="status">
+              <option value="Прочитано">Прочитано</option>
+              <option value="Читаю зараз">Читаю зараз</option>
+              <option value="У планах">У планах</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="rating">Оцінка (від 1 до 5)</label>
+            <input type="number" id="rating" name="rating" min="1" max="5" value="5" />
+          </div>
+          <div class="form-group">
+            <label for="coverUrl">Посилання на обкладинку (URL)</label>
+            <input type="url" id="coverUrl" name="coverUrl" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="quote">Улюблена цитата</label>
+          <input type="text" id="quote" name="quote" placeholder="Фраза, яка найбільше запам'яталась..." />
+        </div>
+
+        <div class="form-group">
+          <label for="review">Мої враження</label>
+          <textarea id="review" name="review" placeholder="Поділися думками про сюжет, персонажів чи атмосферу..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Зберегти на полицю</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

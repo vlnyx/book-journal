@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Journal — <%= title %></title>
+  <link rel="stylesheet" href="/styles/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="/" class="logo">Book<span>Journal</span></a>
+    <nav class="nav-links">
+      <a href="/" class="active">Головна</a>
+      <a href="/books">Бібліотека</a>
+      <a href="/add-book" class="btn-nav">+ Додати книгу</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-tag">Особистий читацький простір</div>
+      <h1>Зберігай історії, що залишаються в серці</h1>
+      <p>
+        Твій затишний щоденник прочитаних книг, улюблених цитат, оцінок та вражень.
+      </p>
+      <a href="/add-book" class="btn-primary">Додати нову книгу</a>
+    </section>
+
+    <div class="section-header">
+      <h2>Останні на полиці</h2>
+      <a href="/books" class="btn-outline">Переглянути всі →</a>
+    </div>
+
+    <% if (books && books.length) { %>
+      <div class="books-grid">
+        <% books.forEach((book) => { %>
+          <a href="/books/<%= book._id %>" class="book-card">
+            <div class="book-cover">
+              <% if (book.coverUrl) { %>
+                <img src="<%= book.coverUrl %>" alt="<%= book.title %>" />
+              <% } else { %>
+                <div class="cover-placeholder"><%= book.title %></div>
+              <% } %>
+              <span class="status-badge"><%= book.status %></span>
+            </div>
+            <div class="book-info">
+              <div class="book-meta">
+                <span><%= book.genre %></span>
+                <span class="book-rating">★ <%= book.rating %>/5</span>
+              </div>
+              <h3 class="book-title"><%= book.title %></h3>
+              <p class="book-author"><%= book.author %></p>
+              <% if (book.quote) { %>
+                <p class="book-quote">«<%= book.quote %>»</p>
+              <% } %>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <p>Твоя книжкова полиця поки що порожня.</p>
+        <a href="/add-book" class="btn-primary">Додати першу книгу</a>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>
