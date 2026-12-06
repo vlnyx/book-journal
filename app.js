@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const mongoose = require("mongoose");
@@ -6,7 +7,7 @@ const Book = require("./models/bookModel");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const db = process.env.MONGO_URL || "mongodb+srv://MykulykValentuna:Mik_8_lik13_@cluster0.igu05sa.mongodb.net/book-journal?retryWrites=true&w=majority";
+const db = process.env.MONGO_URL;
 
 mongoose
   .connect(db)
